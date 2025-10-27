@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>映画鑑賞者アンケート</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans CJK JP", "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 1.5em;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        form {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2em;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 0.5em;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 2em;
+            font-size: 1.1em;
+        }
+
+        .progress-info {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        fieldset {
+            border: none;
+            border-top: 1px solid #e0e0e0;
+            margin-bottom: 2em;
+            padding: 2em 0 0 0;
+        }
+
+        legend {
+            font-weight: bold;
+            font-size: 1.4em;
+            margin-bottom: 1.5em;
+            color: #1a5276;
+            width: 100%;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 0.5em;
+        }
+
+        .question {
+            margin-bottom: 2em;
+        }
+
+        label.q-title {
+            display: block;
+            margin-bottom: 1em;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        label.q-title .optional {
+            font-weight: normal;
+            font-size: 0.9em;
+            color: #777;
+            margin-left: 8px;
+        }
+
+        label.q-title .note {
+            font-weight: normal;
+            font-size: 0.9em;
+            color: #555;
+            display: block;
+            margin-top: 4px;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 0.25em;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box; /* paddingを含めて幅100%にする */
+            font-size: 1em;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .radio-group div,
+        .checkbox-group div {
+            margin-bottom: 0.8em;
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            font-weight: normal;
+            display: flex; /* ラジオボタンとテキストを縦に揃える */
+            align-items: center;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.1);
+        }
+
+        /* 11段階評価（NPS）スタイル */
+        .nps-scale {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1.5em 0;
+        }
+
+        .nps-scale .nps-label {
+            display: block;
+            text-align: center;
+        }
+
+        .nps-scale input[type="radio"] {
+            display: none; /* ラジオボタン本体を非表示 */
+        }
+
+        .nps-scale label {
+            cursor: pointer;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+            font-weight: normal;
+            margin: 4px;
+        }
+
+        .nps-scale label:hover {
+            background-color: #f0f0f0;
+        }
+
+        .nps-scale input[type="radio"]:checked + label {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+            font-weight: bold;
+        }
+
+        .nps-endpoints {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+            color: #555;
+            padding: 0 10px;
+        }
+
+        button[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 1.5em;
+            font-size: 0.9em;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <form id="movieSurveyForm" action="#" method="POST">
+        <h1>映画鑑賞者アンケート</h1>
+        <p class="intro">
+            この度は、映画をご鑑賞いただき誠にありがとうございます。<br>
+            今後のサービス向上のため、アンケートへのご協力をお願いいたします。<br>
+            <span class="progress-info">（全30問 / 所要時間 約10分）</span>
+        </p>
+
+        <fieldset>
+            <legend>A. 今回の鑑賞について</legend>
+
+            <div class="question">
+                <label for="q_work" class="q-title">Q1. ご覧になった作品を教えてください。</label>
+                <select id="q_work" name="work" required>
+                    <option value="">選択してください</option>
+                    <option value="work_a">（上映中作品A）</option>
+                    <option value="work_b">（上映中作品B）</option>
+                    <option value="work_c">（上映中作品C）</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <label for="q_format" class="q-title">Q2. ご覧になった上映フォーマットをお聞かせください。</label>
+                <select id="q_format" name="format" required>
+                    <option value="">選択してください</option>
+                    <option value="2d_sub">通常上映（2D字幕）</option>
+                    <option value="2d_dub">通常上映（2D吹替）</option>
+                    <option value="3d_sub">3D（字幕）</option>
+                    <option value="3d_dub">3D（吹替）</option>
+                    <option value="imax_sub">IMAX（字幕）</option>
+                    <option value="imax_dub">IMAX（吹替）</option>
+                    <option value="4dx_sub">4DX/MX4D（字幕）</option>
+                    <option value="4dx_dub">4DX/MX4D（吹替）</option>
+                    <option value="dolby_sub">Dolby Cinema（字幕）</option>
+                    <option value="dolby_dub">Dolby Cinema（吹替）</option>
+                    <option value="screenx_sub">ScreenX（字幕）</option>
+                    <option value="screenx_dub">ScreenX（吹替）</option>
+                    <option value="other">その他</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q3. この作品をご覧になるのは、何度目ですか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="visit_count" value="1" required> 初めて</label></div>
+                    <div><label><input type="radio" name="visit_count" value="2"> 2回目</label></div>
+                    <div><label><input type="radio" name="visit_count" value="3"> 3回目</label></div>
+                    <div><label><input type="radio" name="visit_count" value="4"> 4回目</label></div>
+                    <div><label><input type="radio" name="visit_count" value="5"> 5回目以上</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q4. 本日は、どなたとご覧になりましたか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="companion" value="alone" required> 1人で</label></div>
+                    <div><label><input type="radio" name="companion" value="friend"> 友人・知人と</label></div>
+                    <div><label><input type="radio" name="companion" value="partner"> 恋人・パートナーと</label></div>
+                    <div><label><input type="radio" name="companion" value="family"> 家族と</label></div>
+                    <div><label><input type="radio" name="companion" value="other"> その他</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q5. いつごろご覧になりましたか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="time_slot" value="weekday_am" required> 平日の午前中</label></div>
+                    <div><label><input type="radio" name="time_slot" value="weekday_pm"> 平日の午後</label></div>
+                    <div><label><input type="radio" name="time_slot" value="weekday_night"> 平日の夜</label></div>
+                    <div><label><input type="radio" name="time_slot" value="holiday_am"> 休日の午前中</label></div>
+                    <div><label><input type="radio" name="time_slot" value="holiday_pm"> 休日の午後</label></div>
+                    <div><label><input type="radio" name="time_slot" value="holiday_night"> 休日の夜</label></div>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>B. 来場の経緯について</legend>
+
+            <div class="question">
+                <label class="q-title">Q6. 今回の映画を観に行くことは、いつ頃決めましたか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="decision_timing" value="today" required> 当日</label></div>
+                    <div><label><input type="radio" name="decision_timing" value="2-3days"> 2～3日前</label></div>
+                    <div><label><input type="radio" name="decision_timing" value="1week"> 1週間前</label></div>
+                    <div><label><input type="radio" name="decision_timing" value="more"> それ以上前</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q7. この作品の情報を最初に知ったのは、次のうちどれですか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="awareness_source" value="theater_promo" required> 劇場での予告編</label></div>
+                    <div><label><input type="radio" name="awareness_source" value="tv_cm"> テレビCM</label></div>
+                    <div><label><input type="radio" name="awareness_source" value="youtube"> YouTube</label></div>
+                    <div><label><input type="radio" name="awareness_source" value="x"> X(旧Twitter)</label></div>
+                    <div><label><input type="radio" name="awareness_source" value="instagram"> Instagram</label></div>
+                    <div><label><input type="radio" name="awareness_source" value="tiktok"> TikTok</label></div>
+                    <div><label><input type="radio" name="awareness_source" value="movie_site"> 映画情報サイト／アプリ</label></div>
+                    <div><label><input type="radio" name="awareness_source" value="web_news"> Webニュース／記事</label></div>
+                    <div><label><input type="radio" name="awareness_source" value="word_of_mouth"> 友人／家族からの口コミ</label></div>
+                    <div><label><input type="radio" name="awareness_source" value="other"> その他</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q8. この映画を観る前に、どのような点を最も期待していましたか？
+                    <span class="note">（最大3つまで）</span>
+                </label>
+                <div class="checkbox-group">
+                    <div><label><input type="checkbox" name="expectation" value="story"> ストーリー</label></div>
+                    <div><label><input type="checkbox" name="expectation" value="cast"> 俳優の演技</label></div>
+                    <div><label><input type="checkbox" name="expectation" value="action"> アクション</label></div>
+                    <div><label><input type="checkbox" name="expectation" value="visual"> 映像美</label></div>
+                    <div><label><input type="checkbox" name="expectation" value="emotion"> 感動</label></div>
+                    <div><label><input type="checkbox" name="expectation" value="original_work"> 原作の世界観</label></div>
+                    <div><label><input type="checkbox" name="expectation" value="other"> その他</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q9. この作品を観ようと決めた、一番の理由は何ですか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="decision_factor" value="cast_director" required> 好きな監督・俳優が出演</label></div>
+                    <div><label><input type="radio" name="decision_factor" value="promo"> 予告編が面白そうだった</label></div>
+                    <div><label><input type="radio" name="decision_factor" value="story"> あらすじ・ストーリーに惹かれた</label></div>
+                    <div><label><input type="radio" name="decision_factor" value="original_fan"> 原作のファン</label></div>
+                    <div><label><input type="radio" name="decision_factor" value="word_of_mouth"> 家族や友人から勧められた</label></div>
+                    <div><label><input type="radio" name="decision_factor" value="buzz"> 世間の評判・レビューが高かった</label></div>
+                    <div><label><input type="radio" name="decision_factor" value="format"> 特別な上映形式</label></div>
+                    <div><label><input type="radio" name="decision_factor" value="other"> その他</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q10. 本日、映画館に足を運ぶことになった、“最後のひと押し”は何でしたか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="last_push" value="sns" required> SNSで絶賛の感想を見たから</label></div>
+                    <div><label><input type="radio" name="last_push" value="invited"> 友人や家族に強く誘われたから</label></div>
+                    <div><label><input type="radio" name="last_push" value="time_limit"> 今日しか観る時間がなさそうだったから</label></div>
+                    <div><label><input type="radio" name="last_push" value="benefit"> 入場者特典の最終日だったから</label></div>
+                    <div><label><input type="radio" name="last_push" value="free_time"> 急に時間ができたから</label></div>
+                    <div><label><input type="radio" name="last_push" value="other"> その他</label></div>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>C. 作品の評価について</legend>
+            <div class="question">
+                <label class="q-title">Q11. ご覧になった作品を、友人や同僚に勧める可能性はどのくらいありますか？</label>
+                <div class="nps-scale">
+                    <span class="nps-label">0</span>
+                    <input type="radio" id="nps0" name="nps" value="0" required><label for="nps0">0</label>
+                    <input type="radio" id="nps1" name="nps" value="1"><label for="nps1">1</label>
+                    <input type="radio" id="nps2" name="nps" value="2"><label for="nps2">2</label>
+                    <input type="radio" id="nps3" name="nps" value="3"><label for="nps3">3</label>
+                    <input type="radio" id="nps4" name="nps" value="4"><label for="nps4">4</label>
+                    <input type="radio" id="nps5" name="nps" value="5"><label for="nps5">5</label>
+                    <input type="radio" id="nps6" name="nps" value="6"><label for="nps6">6</label>
+                    <input type="radio" id="nps7" name="nps" value="7"><label for="nps7">7</label>
+                    <input type="radio" id="nps8" name="nps" value="8"><label for="nps8">8</label>
+                    <input type="radio" id="nps9" name="nps" value="9"><label for="nps9">9</label>
+                    <input type="radio" id="nps10" name="nps" value="10"><label for="nps10">10</label>
+                    <span class="nps-label">10</span>
+                </div>
+                <div class="nps-endpoints">
+                    <span>全く勧めない</span>
+                    <span>強く勧める</span>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q12. 作品のどのような点に満足しましたか？
+                    <span class="note">（最大3つまで）</span>
+                </label>
+                <div class="checkbox-group">
+                    <div><label><input type="checkbox" name="satisfaction_points" value="story"> ストーリー／脚本</label></div>
+                    <div><label><input type="checkbox" name="satisfaction_points" value="direction"> 演出</label></div>
+                    <div><label><input type="checkbox" name="satisfaction_points" value="cast"> キャスト／俳優の演技</label></div>
+                    <div><label><input type="checkbox" name="satisfaction_points" value="visual"> 映像美／美術</label></div>
+                    <div><label><input type="checkbox" name="satisfaction_points" value="music"> 音楽／音響</label></div>
+                    <div><label><input type="checkbox" name="satisfaction_points" value="moved"> 感動した</label></div>
+                    <div><label><input type="checkbox" name="satisfaction_points" value="thrilled"> スカっとした／爽快感</label></div>
+                    <div><label><input type="checkbox" name="satisfaction_points" value="ending"> 結末の意外性</label></div>
+                    <div><label><input type="checkbox" name="satisfaction_points" value="original_work"> 原作の世界観</label></div>
+                    <div><label><input type="checkbox" name="satisfaction_points" value="other"> その他</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label for="q_impression" class="q-title">Q13. 具体的な感想がございましたらお聞かせください。<span class="optional">(任意)</span></label>
+                <textarea id="q_impression" name="impression" placeholder="（自由記述欄）"></textarea>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>D. 劇場体験について</legend>
+
+            <div class="question">
+                <label class="q-title">Q14. 本日ご利用の映画館での総合的な体験を評価してください。</label>
+                <div class="nps-scale">
+                    <span class="nps-label">0</span>
+                    <input type="radio" id="theater_sat0" name="theater_satisfaction" value="0" required><label for="theater_sat0">0</label>
+                    <input type="radio" id="theater_sat1" name="theater_satisfaction" value="1"><label for="theater_sat1">1</label>
+                    <input type="radio" id="theater_sat2" name="theater_satisfaction" value="2"><label for="theater_sat2">2</label>
+                    <input type="radio" id="theater_sat3" name="theater_satisfaction" value="3"><label for="theater_sat3">3</label>
+                    <input type="radio" id="theater_sat4" name="theater_satisfaction" value="4"><label for="theater_sat4">4</label>
+                    <input type="radio" id="theater_sat5" name="theater_satisfaction" value="5"><label for="theater_sat5">5</label>
+                    <input type="radio" id="theater_sat6" name="theater_satisfaction" value="6"><label for="theater_sat6">6</label>
+                    <input type="radio" id="theater_sat7" name="theater_satisfaction" value="7"><label for="theater_sat7">7</label>
+                    <input type="radio" id="theater_sat8" name="theater_satisfaction" value="8"><label for="theater_sat8">8</label>
+                    <input type="radio" id="theater_sat9" name="theater_satisfaction" value="9"><label for="theater_sat9">9</label>
+                    <input type="radio" id="theater_sat10" name="theater_satisfaction" value="10"><label for="theater_sat10">10</label>
+                    <span class="nps-label">10</span>
+                </div>
+                <div class="nps-endpoints">
+                    <span>不満</span>
+                    <span>満足</span>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q15. 本日、この映画館を選んだ一番の理由は何ですか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="theater_choice_reason" value="location" required> 立地が便利だから</label></div>
+                    <div><label><input type="radio" name="theater_choice_reason" value="schedule"> 上映時間が都合よかったから</label></div>
+                    <div><label><input type="radio" name="theater_choice_reason" value="member"> 使いたい会員サービスがあったから</label></div>
+                    <div><label><input type="radio" name="theater_choice_reason" value="facility"> 特別な設備で観たかったから</label></div>
+                    <div><label><input type="radio" name="theater_choice_reason" value="usual"> いつも利用しているから</label></div>
+                    <div><label><input type="radio" name="theater_choice_reason" value="other"> その他</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q16. 本日、映画館でフードやドリンクを購入しましたか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="bought_food_drink" value="yes" required> 購入した</label></div>
+                    <div><label><input type="radio" name="bought_food_drink" value="no"> 購入しなかった</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label for="q_theater_feedback" class="q-title">Q17. 映画館へのご希望やご意見がございましたら、お聞かせください。<span class="optional">(任意)</span></label>
+                <textarea id="q_theater_feedback" name="theater_feedback" placeholder="（自由記述欄）"></textarea>
+            </div>
+
+        </fieldset>
+
+        <fieldset>
+            <legend>E. 普段の映画鑑賞について</legend>
+
+            <div class="question">
+                <label class="q-title">Q18. （今回を除いて）あなたが『映画館で』映画を鑑賞したのは、いつ頃ですか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="last_visit" value="first_time" required> 今回が、人生で初めての映画館鑑賞</label></div>
+                    <div><label><input type="radio" name="last_visit" value="1week"> 1週間以内</label></div>
+                    <div><label><input type="radio" name="last_visit" value="1month"> 1ヶ月以内</label></div>
+                    <div><label><input type="radio" name="last_visit" value="3months"> 3ヶ月以内</label></div>
+                    <div><label><input type="radio" name="last_visit" value="6months"> 半年以内</label></div>
+                    <div><label><input type="radio" name="last_visit" value="1year"> 1年以内</label></div>
+                    <div><label><input type="radio" name="last_visit" value="1-3years"> 1年以上～3年未満</label></div>
+                    <div><label><input type="radio" name="last_visit" value="3years_plus"> 3年以上前</label></div>
+                    <div><label><input type="radio" name="last_visit" value="unknown"> 覚えていない</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q19. あなたが映画館で映画を鑑賞する頻度（年間）を教えてください。</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="frequency" value="1-4" required> 年に1～4回</label></div>
+                    <div><label><input type="radio" name="frequency" value="5-11"> 年に5～11回</label></div>
+                    <div><label><input type="radio" name="frequency" value="12-23"> 年に12～23回</label></div>
+                    <div><label><input type="radio" name="frequency" value="24+"> 年に24回以上</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q20. あなたが普段、最もよく利用する映画館はどこですか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="main_theater" value="toho" required> TOHOシネマズ</label></div>
+                    <div><label><input type="radio" name="main_theater" value="aeon"> イオンシネマ</label></div>
+                    <div><label><input type="radio" name="main_theater" value="united"> ユナイテッド・シネマ</label></div>
+                    <div><label><input type="radio" name="main_theater" value="109"> 109シネマズ</label></div>
+                    <div><label><input type="radio" name="main_theater" value="movix"> MOVIX／ピカデリー</label></div>
+                    <div><label><input type="radio" name="main_theater" value="tjoy"> T・ジョイ</label></div>
+                    <div><label><input type="radio" name="main_theater" value="other"> その他</label></div>
+                    <div><label><input type="radio" name="main_theater" value="none"> 特に決めていない</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q21. あなたが映画館を選ぶ際に、最も重視する要素を上位3つまで教えてください。</label>
+                <div class="checkbox-group">
+                    <div><label><input type="checkbox" name="theater_priority" value="location"> 立地・アクセス</label></div>
+                    <div><label><input type="checkbox" name="theater_priority" value="lineup"> 上映作品のラインナップ</label></div>
+                    <div><label><input type="checkbox" name="theater_priority" value="schedule"> 上映時間</label></div>
+                    <div><label><input type="checkbox" name="theater_priority" value="price"> チケット料金</label></div>
+                    <div><label><input type="checkbox" name="theater_priority" value="facility"> スクリーンや音響などの設備</label></div>
+                    <div><label><input type="checkbox" name="theater_priority" value="service"> 会員サービス・割引</label></div>
+                    <div><label><input type="checkbox" name="theater_priority" value="comfort"> 座席の快適さ</label></div>
+                    <div><label><input type="checkbox" name="theater_priority" value="other"> その他</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q22. 映画館に行く際の主な交通手段は何ですか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="transportation" value="public" required> 公共交通機関</label></div>
+                    <div><label><input type="radio" name="transportation" value="car"> 自家用車</label></div>
+                    <div><label><input type="radio" name="transportation" value="walk"> 徒歩</label></div>
+                    <div><label><input type="radio" name="transportation" value="bicycle"> 自転車</label></div>
+                    <div><label><input type="radio" name="transportation" value="other"> その他</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q23. 家から映画館までの移動時間を教えてください。</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="travel_time" value="10min" required> 10分以内</label></div>
+                    <div><label><input type="radio" name="travel_time" value="30min"> 10分〜30分以内</label></div>
+                    <div><label><input type="radio" name="travel_time" value="60min"> 30分〜1時間以内</label></div>
+                    <div><label><input type="radio" name="travel_time" value="90min"> 1時間〜1時間30分以内</label></div>
+                    <div><label><input type="radio" name="travel_time" value="over90min"> 1時間30分以上</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q24. 映画館に行く日の、1日の過ごし方として最も多いパターンを教えてください。</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="day_plan" value="before" required> 映画鑑賞の前に食事や買い物</label></div>
+                    <div><label><input type="radio" name="day_plan" value="after"> 映画鑑賞の後に食事や買い物</label></div>
+                    <div><label><input type="radio" name="day_plan" value="movie_only"> 映画鑑賞のみ</label></div>
+                    <div><label><input type="radio" name="day_plan" value="other"> その他</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q25. あなたが「これは絶対に映画館で観たい」と思う映画のジャンルを教えてください。
+                    <span class="note">（複数選択可）</span>
+                </label>
+                <div class="checkbox-group">
+                    <div><label><input type="checkbox" name="must_see_genre" value="action"> アクション</label></div>
+                    <div><label><input type="checkbox" name="must_see_genre" value="sf_fantasy"> SF／ファンタジー</label></div>
+                    <div><label><input type="checkbox" name="must_see_genre" value="animation"> アニメ</label></div>
+                    <div><label><input type="checkbox" name="must_see_genre" value="musical"> ミュージカル</label></div>
+                    <div><label><input type="checkbox" name="must_see_genre" value="drama"> ドラマ</label></div>
+                    <div><label><input type="checkbox" name="must_see_genre" value="suspense_horror"> サスペンス／ホラー</label></div>
+                    <div><label><input type="checkbox" name="must_see_genre" value="other"> その他</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q26. あなたが映画館で映画を鑑賞する際に最も魅力に感じることは何ですか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="theater_charm" value="immersion" required> 大画面と音響による没入感</label></div>
+                    <div><label><input type="radio" name="theater_charm" value="focus"> 作品に集中できる環境</label></div>
+                    <div><label><input type="radio" name="theater_charm" value="unity"> 他の観客との一体感</label></div>
+                    <div><label><input type="radio" name="theater_charm" value="event"> 外出するというイベント感</label></div>
+                    <div><label><input type="radio" name="theater_charm" value="other"> その他</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label class="q-title">Q27. 映画館での鑑賞マナーについて、あなたが最も気になることは何ですか？</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="manner_issue" value="talking" required> 上映中のおしゃべり</label></div>
+                    <div><label><input type="radio" name="manner_issue" value="smartphone"> スマートフォンの光</label></div>
+                    <div><label><input type="radio" name="manner_issue" value="kicking"> 前の座席を蹴る行為</label></div>
+                    <div><label><input type="radio" name="manner_issue" value="food_noise"> 食べ物の音や匂い</label></div>
+                    <div><label><input type="radio" name="manner_issue" value="other"> その他</label></div>
+                </div>
+            </div>
+
+        </fieldset>
+
+        <fieldset>
+            <legend>F. あなたご自身について</legend>
+            <p style="font-size: 0.9em; color: #555; margin-bottom: 1.5em;">最後に、統計のため、あなたご自身についてお聞かせください。</p>
+
+            <div class="question">
+                <label class="q-title">Q28. あなたの性別をお聞かせください。</label>
+                <div class="radio-group">
+                    <div><label><input type="radio" name="gender" value="male" required> 男性</label></div>
+                    <div><label><input type="radio" name="gender" value="female"> 女性</label></div>
+                    <div><label><input type="radio" name="gender" value="other"> その他／回答しない</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label for="q_age" class="q-title">Q29. あなたの年代をお聞かせください。</label>
+                <select id="q_age" name="age_group" required>
+                    <option value="">選択してください</option>
+                    <option value="under15">15歳未満</option>
+                    <option value="15-19">15～19歳</option>
+                    <option value="20s">20代</option>
+                    <option value="30s">30代</option>
+                    <option value="40s">40代</option>
+                    <option value="50s">50代</option>
+                    <option value="60s">60代</option>
+                    <option value="70s_over">70代以上</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <label for="q_residence" class="q-title">Q30. お住まいの都道府県をお聞かせください。</label>
+                <select id="q_residence" name="residence" required>
+                    <option value="">選択してください</option>
+                    <option value="hokkaido">北海道</option>
+                    <option value="aomori">青森県</option>
+                    <option value="iwate">岩手県</option>
+                    <option value="miyagi">宮城県</option>
+                    <option value="akita">秋田県</option>
+                    <option value="yamagata">山形県</option>
+                    <option value="fukushima">福島県</option>
+                    <option value="ibaraki">茨城県</option>
+                    <option value="tochigi">栃木県</option>
+                    <option value="gunma">群馬県</option>
+                    <option value="saitama">埼玉県</option>
+                    <option value="chiba">千葉県</option>
+                    <option value="tokyo">東京都</option>
+                    <option value="kanagawa">神奈川県</option>
+                    <option value="niigata">新潟県</option>
+                    <option value="toyama">富山県</option>
+                    <option value="ishikawa">石川県</option>
+                    <option value="fukui">福井県</option>
+                    <option value="yamanashi">山梨県</option>
+                    <option value="nagano">長野県</option>
+                    <option value="gifu">岐阜県</option>
+                    <option value="shizuoka">静岡県</option>
+                    <option value="aichi">愛知県</option>
+                    <option value="mie">三重県</option>
+                    <option value="shiga">滋賀県</option>
+                    <option value="kyoto">京都府</option>
+                    <option value="osaka">大阪府</option>
+                    <option value="hyogo">兵庫県</option>
+                    <option value="nara">奈良県</option>
+                    <option value="wakayama">和歌山県</option>
+                    <option value="tottori">鳥取県</option>
+                    <option value="shimane">島根県</option>
+                    <option value="okayama">岡山県</option>
+                    <option value="hiroshima">広島県</option>
+                    <option value="yamaguchi">山口県</option>
+                    <option value="tokushima">徳島県</option>
+                    <option value="kagawa">香川県</option>
+                    <option value="ehime">愛媛県</option>
+                    <option value="kochi">高知県</option>
+                    <option value="fukuoka">福岡県</option>
+                    <option value="saga">佐賀県</option>
+                    <option value="nagasaki">長崎県</option>
+                    <option value="kumamoto">熊本県</option>
+                    <option value="oita">大分県</option>
+                    <option value="miyazaki">宮崎県</option>
+                    <option value="kagoshima">鹿児島県</option>
+                    <option value="okinawa">沖縄県</option>
+                </select>
+            </div>
+        </fieldset>
+
+        <button type="submit">アンケートを送信する</button>
+
+        <p class="footer-note">ご協力いただき、誠にありがとうございました。</p>
+    </form>
+
+</body>
+</html>
